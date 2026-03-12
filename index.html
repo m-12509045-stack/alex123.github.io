@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Northline Coffee - Artisan Coffee Experience</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2c1810;
+            --accent: #c9302c;
+            --cream: #f5f2ed;
+            --text: #4a4a4a;
+            --gold: #d4af37;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            width: 100%;
+            background: rgba(44, 24, 16, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 5%;
+            transition: all 0.3s ease;
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--cream);
+            letter-spacing: -1px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--cream);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(135deg, rgba(44, 24, 16, 0.8), rgba(201, 48, 44, 0.4)), 
+                        url('data:image/svg+xml,<svg xmlns="[w3.org](http://www.w3.org/2000/svg)" viewBox="0 0 1920 1080"><rect fill="%23f5f2ed"/><path fill="%232c1810" opacity="0.1" d="M0 540L80 520C160 500 320 460 480 470C640 480 800 540 960 560C1120 580 1280 560 1440 530C1600 500 1760 460 1840 440L1920 420V1080H0V540Z"/></svg>');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-content {
+            color: var(--cream);
+            max-width: 800px;
+            padding: 0 2rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 8vw, 5rem);
+            margin-bottom: 1rem;
+            font-weight: 800;
+            letter-spacing: -2px;
+            line-height: 1.1;
+        }
+
+        .tagline {
+            font-size: 1.4rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: var(--gold);
+            color: var(--primary);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+        }
+
+        /* About Section */
+        .about {
+            padding: 5rem 5%;
+            background: var(--cream);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            letter-spacing: -1px;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .about-image {
+            aspect-ratio: 4/3;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-image::after {
+            content: "☕";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 8rem;
+            opacity: 0.2;
+            color: var(--cream);
+        }
+
+        /* Menu Section */
+        .menu {
+            padding: 5rem 5%;
+            background: white;
+        }
+
+        .menu h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 3rem;
+            letter-spacing: -1px;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .menu-item {
+            background: var(--cream);
+            padding: 2rem;
+            border-radius: 15px;
+            transition: transform 0.3s ease;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .menu-item h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .menu-item .price {
+            color: var(--gold);
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .menu-item p {
+            color: var(--text);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Location Section */
+        .location {
+            padding: 5rem 5%;
+            background: var(--primary);
+            color: var(--cream);
+            text-align: center;
+        }
+
+        .location h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            letter-spacing: -1px;
+        }
+
+        .location-info {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .hours {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin: 2rem auto;
+            max-width: 400px;
+            text-align: left;
+        }
+
+        .hours-row {
+            display: contents;
+        }
+
+        .hours-row span:first-child {
+            font-weight: 600;
+        }
+
+        .hours-row span:last-child {
+            text-align: right;
+        }
+
+        /* Footer */
+        footer {
+            background: #1a0f08;
+            color: var(--cream);
+            padding: 2rem 5%;
+            text-align: center;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .social-links a {
+            color: var(--cream);
+            font-size: 1.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: var(--gold);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .tagline {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="logo">NORTHLINE</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#location">Visit</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Where North Meets Perfection</h1>
+            <p class="tagline">Artisan coffee roasted daily, crafted with passion</p>
+            <a href="#menu" class="cta-button">Explore Our Menu</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-text">
+                    <h2>Our Story</h2>
+                    <p>Founded in 2019, Northline Coffee emerged from a simple belief: exceptional coffee should be an everyday luxury. We source our beans directly from sustainable farms across the globe, ensuring every cup tells a story of quality and care.</p>
+                    <p>Our master roasters bring out the unique character of each origin, creating blends that awaken your senses and elevate your day. From the first sip to the last, we're committed to delivering an unparalleled coffee experience.</p>
+                    <p>At Northline, we're more than a coffee shop – we're a community hub where ideas brew, friendships form, and mornings become moments worth savoring.</p>
+                </div>
+                <div class="about-image"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="menu" id="menu">
+        <div class="container">
+            <h2>Signature Selections</h2>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <h3>Arctic Espresso</h3>
+                    <div class="price">$4.50</div>
+                    <p>Bold and intense double shot with notes of dark chocolate and caramel, topped with our signature velvet crema</p>
+                </div>
+                <div class="menu-item">
+                    <h3>Polar Latte</h3>
+                    <div class="price">$5.75</div>
+                    <p>Smooth espresso balanced with steamed oat milk, hints of vanilla, and our house-made cinnamon dust</p>
+                </div>
+                <div class="menu-item">
+                    <h3>Northern Lights Cold Brew</h3>
+                    <div class="price">$5.25</div>
+                    <p>24-hour steeped Ethiopian beans, served over ice with a touch of maple and cream swirl</p>
+                </div>
+                <div class="menu-item">
+                    <h3>Midnight Sun Cappuccino</h3>
+                    <div class="price">$5.00</div>
+                    <p>Traditional Italian-style with perfectly textured microfoam and a dusting of cocoa</p>
+                </div>
+                <div class="menu-item">
+                    <h3>Aurora Matcha</h3>
+                    <div class="price">$6.25</div>
+                    <p>Ceremonial grade matcha whisked to perfection, served with steamed milk and honey</p>
+                </div>
+                <div class="menu-item">
+                    <h3>Compass Rose Pour Over</h3>
+                    <div class="price">$6.50</div>
+                    <p>Single origin beans precisely brewed to highlight unique terroir and tasting notes</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Section -->
+    <section class="location" id="location">
+        <div class="location-info">
+            <h2>Find Us</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 2rem;">1847 North Avenue<br>Seattle, WA 98101</p>
+            
+            <div class="hours">
+                <div class="hours-row">
+                    <span>Monday - Friday</span>
+                    <span>6:00 AM - 8:00 PM</span>
+                </div>
+                <div class="hours-row">
+                    <span>Saturday</span>
+                    <span>7:00 AM - 9:00 PM</span>
+                </div>
+                <div class="hours-row">
+                    <span>Sunday</span>
+                    <span>7:00 AM - 7:00 PM</span>
+                </div>
+            </div>
+            
+            <p style="margin-top: 2rem;">☎ (206) 555-0147</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="social-links">
+            <a href="#">📧</a>
+            <a href="#">📷</a>
+            <a href="#">𝕏</a>
+        </div>
+        <p>&copy; 2024 Northline Coffee. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Dynamic navigation background
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.style.background = 'rgba(44, 24, 16, 0.98)';
+                nav.style.padding = '0.75rem 5%';
+            } else {
+                nav.style.background = 'rgba(44, 24, 16, 0.95)';
+                nav.style.padding = '1rem 5%';
+            }
+        });
+    </script>
+</body>
+</html>
